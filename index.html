@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SBNRI First ₹100 Prototype</title>
+<meta name="claude:search" content="A clickable mobile prototype of a proposed first-investment flow for an NRI investing app. Tap through a phone mock-up from a ₹100 investment offer to payment, an order tracker and units allotted, with notes beside each screen. Resembles a product design prototype or app walkthrough.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&family=Fira+Sans:wght@500;600;700&family=Crimson+Text:ital,wght@0,400;0,700;1,400&family=Noto+Serif:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a product prototype handed to a founder, calm and exact
+   IDEA: a design review desk: the phone you tap, the reviewer's notes beside it
+   PICTURE: the live phone, large, centre stage
+   COLOUR/TYPE: warm paper, ink, one terracotta accent (matches the PRD); app keeps SBNRI's navy
+   LAYOUT: steps rail, phone, notes; stacks on narrow screens */
+
+@page { size: 420mm 250mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Inter, sans-serif; color: #1c2333; background: #fff; }
+.page { width: 420mm; height: 250mm; padding: 9mm 11mm; page-break-after: always; overflow: hidden; }
+.page:last-child { page-break-after: auto; }
+.top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5mm; }
+.top h1 { font-family: "Noto Serif", Georgia, "DejaVu Serif", serif; font-weight: 500; font-size: 22pt; color: #14183a; }
+.top h1 em { font-style: normal; color: #3a3ae0; }
+.top .meta { font-size: 9.5pt; color: #6b7285; text-align: right; line-height: 1.4; }
+.row { display: flex; gap: 7mm; align-items: flex-start; }
+.col { width: 92mm; flex: none; }
+.col.before { width: 74mm; }
+.label { font-size: 10pt; font-weight: 700; color: #0b0b8f; margin-bottom: 2mm; letter-spacing: .3px; text-transform: uppercase; }
+.label.bad { color: #b42318; }
+.phone { width: 92mm; height: 176mm; border-radius: 7mm; border: 1.6mm solid #1b1f2e; background: #f5f6f8; overflow: hidden; position: relative; font-size: 10.5pt; }
+.before .shot { width: 74mm; border-radius: 4mm; border: 1px solid #d0d4de; display: block; margin-bottom: 3mm; }
+.notes { margin-top: 3mm; font-size: 9.5pt; line-height: 1.4; color: #2b3245; }
+.notes div { display: flex; gap: 2mm; margin-bottom: 1.4mm; }
+.n { flex: none; width: 5mm; height: 5mm; border-radius: 50%; background: #ff7a1a; color: #fff; font-size: 8pt; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.n.red { background: #d92d20; }
+.pin { position: absolute; z-index: 5; }
+/* app ui */
+.bar { height: 9mm; display: flex; justify-content: space-between; align-items: center; padding: 0 5mm; font-size: 8.5pt; color: #333; }
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 1mm 5mm 2mm; }
+.x { font-size: 15pt; color: #333; }
+.help { border: 1px solid #c9cde0; border-radius: 20px; padding: 1mm 3mm 1mm 1mm; font-size: 9pt; display: flex; align-items: center; gap: 1.5mm; background: #fff; }
+.help i { width: 6mm; height: 6mm; border-radius: 50%; background: #c8b39a; display: inline-block; }
+.body { padding: 2mm 5mm; }
+.serif { font-family: "Noto Serif", Georgia, "DejaVu Serif", serif; color: #14183a; font-weight: 500; }
+h2.serif { font-size: 17pt; line-height: 1.2; }
+h2.serif em { font-style: normal; color: #3a3ae0; }
+.sub { font-size: 9.5pt; color: #5d6478; margin-top: 1.5mm; line-height: 1.4; }
+.chip { display: inline-block; font-size: 8pt; font-weight: 600; padding: .8mm 2.2mm; border-radius: 10px; }
+.chip.green { background: #e2f6ec; color: #0a7a47; }
+.chip.amber { background: #fff1de; color: #9a5800; }
+.chip.blue { background: #e9ebff; color: #2a2ab8; }
+.chip.red { background: #fde8e7; color: #b42318; }
+.chip.grey { background: #eceef3; color: #4a5164; }
+.card { background: #fff; border-radius: 3mm; padding: 3mm; margin-top: 3mm; box-shadow: 0 0.3mm 1.2mm rgba(20,24,58,.08); }
+.green-card { background: linear-gradient(180deg,#bff0d6,#eefbf4); border-radius: 3mm; padding: 4mm; margin-top: 3mm; }
+.proof { display: flex; gap: 2.2mm; align-items: flex-start; font-size: 9.5pt; margin-top: 2mm; line-height: 1.35; }
+.tick { flex: none; width: 4.5mm; height: 4.5mm; border-radius: 50%; background: #0a9b5a; color: #fff; font-size: 7pt; display: flex; align-items: center; justify-content: center; margin-top: .4mm; }
+.fund { display: flex; gap: 2.5mm; align-items: center; }
+.logo { flex: none; width: 8mm; height: 8mm; border-radius: 2mm; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 8pt; }
+.logo.nip { background: #e42313; } .logo.ppf { background: #1d6b3a; } .logo.hdfc { background: #1b3f8b; }
+.fname { font-size: 10pt; font-weight: 600; }
+.fmeta { font-size: 8.5pt; color: #5d6478; margin-top: .5mm; }
+.btn { background: #0000a0; color: #fff; text-align: center; border-radius: 2mm; padding: 3.2mm; font-weight: 600; font-size: 11pt; margin-top: 3mm; }
+.btn.ghost { background: #fff; color: #0000a0; border: 1px solid #0000a0; }
+.link { text-align: center; font-size: 9pt; color: #5d6478; margin-top: 2.5mm; }
+.link u { color: #14183a; }
+.foot { position: absolute; bottom: 4mm; left: 5mm; right: 5mm; display: flex; justify-content: space-around; font-size: 7.5pt; color: #6b7285; }
+.steps { position: relative; margin-top: 2mm; }
+.step { display: flex; gap: 3mm; padding: 2.2mm 0; position: relative; }
+.dot { flex: none; width: 5.5mm; height: 5.5mm; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 8pt; color: #fff; z-index: 1; }
+.dot.done { background: #0a9b5a; } .dot.now { background: #ff8a1f; } .dot.next { background: #d3d7e2; }
+.steps:before { content: ""; position: absolute; left: 2.6mm; top: 5mm; bottom: 5mm; width: .5mm; background: #d3d7e2; }
+.st { font-size: 10pt; font-weight: 600; } .se { font-size: 8.5pt; color: #5d6478; margin-top: .4mm; }
+.se b { color: #0a7a47; }
+.radio { width: 4.5mm; height: 4.5mm; border-radius: 50%; border: 1.5px solid #9aa0b2; flex: none; }
+.radio.on { border: 1.4mm solid #0000a0; }
+.fundrow { display: flex; align-items: center; gap: 2.5mm; }
+.fundrow .grow { flex: 1; }
+.sel { outline: 1.4px solid #0000a0; }
+.dim { position: absolute; inset: 0; background: rgba(15,18,40,.55); }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 5mm 5mm 0 0; padding: 4mm 5mm 5mm; }
+.grab { width: 12mm; height: 1mm; background: #d3d7e2; border-radius: 1mm; margin: 0 auto 3mm; }
+.notif { background: #1f2433; color: #fff; border-radius: 3mm; padding: 3mm; margin-top: 3mm; font-size: 9pt; }
+.notif .app { font-size: 7.5pt; color: #b7bccb; margin-bottom: 1mm; }
+.kv { display: flex; justify-content: space-between; font-size: 9pt; padding: 1.2mm 0; border-bottom: 1px dashed #e3e6ee; }
+.kv:last-child { border-bottom: 0; }
+.kv span:first-child { color: #5d6478; }
+.wa { background: #efe7dc; height: 100%; }
+.wahead { background: #fff; padding: 3mm 4mm; display: flex; gap: 2.5mm; align-items: center; border-bottom: 1px solid #e0dccf; }
+.wahead .av { width: 8mm; height: 8mm; border-radius: 50%; background: #1c2a6b; color: #fff; font-size: 7pt; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.bub { background: #fff; border-radius: 2.5mm; margin: 3mm 4mm 0; padding: 3mm; font-size: 9.5pt; line-height: 1.4; width: 76mm; }
+.bub .t { text-align: right; font-size: 7.5pt; color: #8a8f9c; margin-top: 1mm; }
+.wabtn { border-top: 1px solid #e8e8e8; text-align: center; color: #0a8a5f; font-weight: 600; font-size: 9.5pt; padding: 2mm 0 0; margin-top: 2mm; }
+.day { text-align: center; margin-top: 3mm; } .day span { background: #fff; font-size: 7.5pt; color: #6b7285; padding: .8mm 2.5mm; border-radius: 2mm; }
+.confetti { text-align: center; font-size: 30pt; margin-top: 5mm; }
+.big { font-size: 20pt; font-weight: 700; color: #0a7a47; }
+.legend { font-size: 9pt; color: #6b7285; margin-top: 4mm; }
+.mini { background: #fff6f5; border: 1px solid #f6c9c4; border-radius: 2.5mm; padding: 2.5mm; margin-top: 3mm; font-size: 8.5pt; }
+.mini b { color: #b42318; }
+
+:root{color-scheme:light;--paper:#f3efe8;--ink:#161616;--acc:#b4441c;--mute:#7a6f63}
+html,body{background:var(--paper)}
+body{margin:0;color:var(--ink);font:16px/1.5 "Crimson Text",Georgia,serif;overflow-x:clip}
+*{min-width:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 40px}
+header.top{margin-bottom:0;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;border-bottom:1.5px solid var(--ink);padding-bottom:14px}
+header.top h1{max-width:720px;font:600 clamp(24px,3.2vw,36px)/1.1 Lora,serif;margin:4px 0 0;text-wrap:balance}
+.kick{font:600 12px/1.3 "Fira Sans",sans-serif;color:var(--acc)}
+.restart{font:600 14px "Fira Sans",sans-serif;background:none;border:1.5px solid var(--ink);border-radius:999px;padding:10px 18px;cursor:pointer;color:var(--ink);min-height:44px}
+.restart:focus-visible,.rail button:focus-visible,.sim button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:220px minmax(0,auto) minmax(0,1fr);gap:40px;margin-top:28px;align-items:start}
+.rail{display:flex;flex-direction:column;gap:4px}
+.rail .rl{font:600 12px "Fira Sans",sans-serif;color:var(--mute);margin:0 0 6px}
+.rail button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;font:500 14px "Fira Sans",sans-serif;color:#4a443e;min-height:26px}
+.rail button i{font-style:normal;width:26px;height:26px;border-radius:50%;border:1.5px solid #c9bfb2;display:grid;place-items:center;font-size:12px;flex:none}
+.rail button.on{background:#e9e1d5;color:var(--ink)}
+.rail button.on i{background:var(--acc);border-color:var(--acc);color:#fff}
+.rail .branch{margin-left:22px}
+.onb{margin-top:14px;font-size:14px;color:var(--mute);border-top:1px solid #d6cdc1;padding-top:10px;line-height:1.35}
+.stage{display:flex;flex-direction:column;align-items:center}
+.scr{display:none}.scr.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.phone{box-shadow:0 12px 36px rgba(40,30,20,.22);font-family:Inter,sans-serif}
+.hot{cursor:pointer;position:relative}
+#v-s1 .foot{display:none}
+.hot.pulse{box-shadow:0 0 0 0 rgba(180,68,28,.55);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(180,68,28,0)}100%{box-shadow:0 0 0 0 rgba(180,68,28,0)}}
+.sim{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px;min-height:44px}
+.sim button{font:600 14px "Fira Sans",sans-serif;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 18px;cursor:pointer;min-height:44px}
+.hint{font:500 13px "Fira Sans",sans-serif;color:var(--mute);margin-top:10px;text-align:center}
+.notes .gap{font:600 13px "Fira Sans",sans-serif;color:var(--acc)}
+.notes h2{font:600 28px/1.15 Lora,serif;margin:6px 0 14px;text-wrap:balance}
+.notes ul{padding:0;margin:0;list-style:none}
+.notes li{font-size:18px;line-height:1.4;padding:10px 0 10px 22px;border-top:1px solid #d6cdc1;position:relative}
+.notes li::before{content:"";position:absolute;left:2px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.metric{margin-top:16px;font:600 14px/1.4 "Fira Sans",sans-serif;background:#e9e1d5;border-left:3px solid var(--acc);padding:10px 12px}
+.metric:empty{display:none}
+.notes .gap,.notes .metric{display:block;margin-bottom:0}
+.pagefoot{margin-top:36px;font:500 13px "Fira Sans",sans-serif;color:var(--mute);border-top:1px solid #d6cdc1;padding-top:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font:500 15px/1.4 "Fira Sans",sans-serif;padding:12px 18px;border-radius:10px;max-width:min(420px,90vw);opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:1000px){.grid{grid-template-columns:minmax(0,auto) minmax(0,1fr)}.rail{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.rail .rl,.onb{display:none}.rail .branch{margin-left:0}}
+@media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.stage{overflow:hidden}.phone{zoom:.92}}
+</style></head><body>
+<div class="wrap">
+<header class="top"><div><div class="kick">SBNRI · Proposed first ₹100 investment flow · clickable prototype</div>
+<h1>Tap through the new path from "KYC in queue" to first units allotted</h1></div>
+<button class="restart" id="restart">↺ Start over</button></header>
+<div class="grid">
+<nav class="rail" aria-label="Steps"><div class="rl">Steps</div>
+<button data-go="s1"><i>1</i>₹100 offer, reframed</button>
+<button data-go="s2" class="branch"><i>2</i>Pick a fund (optional)</button>
+<button data-go="s3"><i>3</i>Payee heads-up</button>
+<button data-go="wait" class="branch"><i>·</i>UPI approval</button>
+<button data-go="s4"><i>4</i>Tracker with dates</button>
+<button data-go="s4b" class="branch"><i>4b</i>Request expired</button>
+<button data-go="s5"><i>5</i>Units allotted</button>
+<button data-go="s6"><i>6</i>WhatsApp updates</button>
+<div class="onb">Starts after onboarding, which is kept as-is: it was smooth in my walkthrough.</div>
+</nav>
+<div class="stage"><div class="scr" id="v-s1" data-id="s1"><div class="phone">
+        <div class="bar"><span>10:50</span><span>▾ ◢ ▮</span></div>
+        <div class="nav"><span class="x">✕</span><span class="help"><i></i>Help?</span></div>
+        <div class="body">
+          <span class="chip green">✓ Profile submitted</span>
+          <h2 class="serif" style="margin-top:3mm">Make your first <em>₹100</em> investment</h2>
+          <div class="sub">It also verifies you instantly. No 3–5 day wait.</div>
+          <div class="green-card">
+            <div class="proof"><span class="tick">✓</span><span><b>It's your money.</b> ₹100 goes into a mutual fund in your name. This is not a fee.</span></div>
+            <div class="proof"><span class="tick">✓</span><span><b>Verified in ~30 sec.</b> Paying from your linked account confirms it's yours.</span></div>
+            <div class="proof"><span class="tick">✓</span><span><b>Withdraw anytime.</b> No lock-in (exit load may apply in year 1).</span></div>
+          </div>
+          <div class="card">
+            <div class="fundrow">
+              <span class="logo nip">NI</span>
+              <div class="grow"><div class="fname">Nippon India Multi Cap Fund</div>
+                <div class="fmeta">Equity · Regular plan · 11.2% (3Y)</div>
+                <div style="margin-top:1.2mm"><span class="chip amber">Very high risk</span> <span class="chip blue">Matches your answer</span></div></div>
+              <span class="hot" data-go="s2" style="font-size:9pt;color:#0000a0;font-weight:600">Change</span>
+            </div>
+          </div>
+          <div class="btn hot" data-go="s3">Invest ₹100 &amp; get verified</div>
+          <div class="link">Prefer not to invest yet? <u class="hot" data-toast="Manual KYC path stays as today (3–5 business days). Not part of this prototype.">Verify manually (3–5 business days)</u></div>
+        </div>
+        <div class="foot"><span>AMFI ARN 246671</span><span>₹500 Cr+ invested</span><span>10,000+ NRIs</span></div>
+      </div></div><div class="scr" id="v-s2" data-id="s2"><div class="phone">
+        <div class="bar"><span>10:50</span><span>▾ ◢ ▮</span></div>
+        <div class="nav"><span class="x hot" data-go="s1">←</span><span class="help"><i></i>Help?</span></div>
+        <div class="body">
+          <h2 class="serif">Pick your <em>first fund</em></h2>
+          <div class="sub">Based on your answer: <b>"High risk, high returns"</b>. You can change this later.</div>
+          <div class="card sel">
+            <div class="fundrow"><span class="radio on"></span><span class="logo nip">NI</span>
+              <div class="grow"><div class="fname">Nippon India Multi Cap</div><div class="fmeta">Equity · 11.2% (3Y)</div>
+              <div style="margin-top:1mm"><span class="chip amber">Very high risk</span> <span class="chip green">Recommended</span></div></div></div>
+          </div>
+          <div class="card">
+            <div class="fundrow"><span class="radio"></span><span class="logo ppf">PP</span>
+              <div class="grow"><div class="fname">Parag Parikh Flexi Cap</div><div class="fmeta">Equity · 11.22% (3Y)</div>
+              <div style="margin-top:1mm"><span class="chip amber">Very high risk</span> <span class="chip grey">US/Canada OK</span></div></div></div>
+          </div>
+          <div class="card">
+            <div class="fundrow"><span class="radio"></span><span class="logo hdfc">HD</span>
+              <div class="grow"><div class="fname">HDFC Balanced Advantage</div><div class="fmeta">Hybrid · steadier ride</div>
+              <div style="margin-top:1mm"><span class="chip blue">Moderate risk</span></div></div></div>
+          </div>
+          <div class="card" style="background:#f3f5ff;box-shadow:none;font-size:8.5pt;color:#3c4357;line-height:1.4">
+            ⓘ All three are <b>Regular plans</b>. SBNRI earns a distributor commission that is already included in the fund's expense ratio.
+          </div>
+          <div class="btn hot" data-go="s3">Continue with ₹100</div>
+        </div>
+      </div></div><div class="scr" id="v-s3" data-id="s3"><div class="phone">
+        <div class="bar"><span>10:51</span><span>▾ ◢ ▮</span></div>
+        <div class="body" style="opacity:.5">
+          <h2 class="serif">Verify your order</h2>
+          <div class="sub">OTP auto-filled from WhatsApp ✓</div>
+        </div>
+        <div class="dim"></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <div class="serif" style="font-size:15pt">Before you pay</div>
+          <div class="sub">In a moment, your UPI app will show this request:</div>
+          <div class="notif">
+            <div class="app">Paytm · now</div>
+            <b>NSE Clearing Limited</b> has requested ₹100 from you
+          </div>
+          <div class="proof" style="margin-top:3mm"><span class="tick">✓</span><span><b>That's expected.</b> NSE Clearing is the National Stock Exchange's official clearing house. It carries mutual fund payments to Nippon India.</span></div>
+          <div class="card" style="box-shadow:none;border:1px solid #e3e6ee;margin-top:3mm">
+            <div class="kv"><span>Amount</span><b>₹100</b></div>
+            <div class="kv"><span>Goes to</span><span>Your Nippon India folio</span></div>
+            <div class="kv"><span>Request valid for</span><span>5 minutes</span></div>
+            <div class="kv"><span>Your bank may label it</span><span>"Bill due". That's normal</span></div>
+          </div>
+          <div class="btn hot" data-go="wait">Got it, send the request</div>
+          <div class="link">No UPI on your NRE/NRO account? <u class="hot" data-toast="Net banking would open your bank's page here.">Pay by net banking</u></div>
+        </div>
+      </div></div><div class="scr" id="v-wait" data-id="wait"><div class="phone">
+<div class="bar"><span>10:51</span><span>▾ ◢ ▮</span></div>
+<div class="body" style="text-align:center;padding-top:8mm">
+<div class="serif" style="font-size:15pt">Approve ₹100 in your UPI app</div>
+<div class="sub">You'll see the request you were told about:</div>
+<div class="notif" style="text-align:left"><div class="app">Paytm · now</div><b>NSE Clearing Limited</b> has requested ₹100 from you</div>
+<div class="sub" style="margin-top:4mm">Request valid for 5:00 minutes</div>
+<div style="margin-top:10mm;font-family:Fira Sans,sans-serif;font-size:8pt;letter-spacing:1px;text-transform:uppercase;color:#8a7d70">Prototype: choose what happens</div>
+<div class="btn hot" data-go="s4">✓ I approved it in my UPI app</div>
+<div class="btn ghost hot" data-go="s4b">⏱ Let the request expire</div>
+</div></div></div><div class="scr" id="v-s4" data-id="s4"><div class="phone">
+        <div class="bar"><span>10:53</span><span>▾ ◢ ▮</span></div>
+        <div class="nav"><span class="x">✕</span><span class="help"><i></i>Help?</span></div>
+        <div class="body">
+          <span class="chip green">✓ You're verified</span>
+          <h2 class="serif" style="margin-top:2.5mm">Your <em>₹100</em> is on its way</h2>
+          <div class="sub">Nothing to do now. We'll message you at each step, between 9 am and 9 pm your time.</div>
+          <div class="card">
+            <div class="steps">
+              <div class="step"><span class="dot done">✓</span><div><div class="st">Payment received</div><div class="se">Tue 8 Dec, 10:52 pm</div></div></div>
+              <div class="step"><span class="dot done">✓</span><div><div class="st">KYC verified</div><div class="se">Instantly, via your payment</div></div></div>
+              <div class="step"><span class="dot now">•</span><div><div class="st">Order placed with Nippon India</div><div class="se">Expected <b>Wed 9 Dec, by 3 pm IST</b></div></div></div>
+              <div class="step"><span class="dot next"></span><div><div class="st">Units allotted</div><div class="se">Expected <b>Thu 10 Dec</b></div></div></div>
+              <div class="step"><span class="dot next"></span><div><div class="st">Visible in your portfolio</div><div class="se">Expected <b>by Fri 11 Dec</b></div></div></div>
+            </div>
+          </div>
+          <div class="card" style="font-size:9pt">
+            <div class="kv"><span>Fund</span><span>Nippon India Multi Cap</span></div>
+            <div class="kv"><span>Amount · Type</span><span>₹100 · Lump sum</span></div>
+            <div class="kv"><span>Order ID</span><span>SBN-2612-0841</span></div>
+          </div>
+          <div class="btn ghost hot" data-toast="Opens a chat or call with your RM, within your local daytime.">Talk to your NRI relationship manager</div>
+        </div>
+      </div></div><div class="scr" id="v-s4b" data-id="s4b"><div class="phone">
+        <div class="bar"><span>10:57</span><span>▾ ◢ ▮</span></div>
+        <div class="nav"><span class="x">✕</span><span class="help"><i></i>Help?</span></div>
+        <div class="body">
+          <span class="chip red">Payment not completed</span>
+          <h2 class="serif" style="margin-top:2.5mm">The request expired. <em>No money was taken.</em></h2>
+          <div class="sub">This happens if the UPI request isn't approved within 5 minutes. Your order and fund choice are saved.</div>
+          <div class="card">
+            <div class="fundrow"><span class="logo nip">NI</span><div class="grow"><div class="fname">Nippon India Multi Cap</div><div class="fmeta">₹100 · saved, ready to retry</div></div></div>
+          </div>
+          <div class="btn hot" data-go="wait">Send a new UPI request</div>
+          <div class="btn ghost hot" data-toast="Net banking would open your bank's page here.">Pay by net banking instead</div>
+          <div class="link">Money left your account anyway? <u>We'll check it in 2 hours</u></div>
+        </div>
+      </div></div><div class="scr" id="v-s5" data-id="s5"><div class="phone">
+        <div class="bar"><span>11:02</span><span>▾ ◢ ▮</span></div>
+        <div class="nav"><span class="x">✕</span><span></span></div>
+        <div class="body" style="text-align:center">
+          <div class="confetti">🎉</div>
+          <h2 class="serif" style="margin-top:2mm">You're now an <em>Indian market</em> investor, Tanveer</h2>
+          <div class="sub">Thu 10 Dec · Units allotted in your name</div>
+          <div class="card" style="text-align:left">
+            <div class="kv"><span>Invested</span><b>₹100</b></div>
+            <div class="kv"><span>Units</span><span>0.338 at NAV ₹295.70</span></div>
+            <div class="kv"><span>Folio no.</span><span>4012 •••• 58</span></div>
+          </div>
+          <div class="card" style="text-align:left">
+            <div class="st">How was your first investment?</div>
+            <div style="display:flex;gap:2mm;margin-top:2mm"><div class="btn ghost" style="flex:1;margin:0;padding:2.2mm;font-size:9.5pt"><span class="hot" data-toast="Thanks! Feedback is asked only now, after units are allotted.">😍 Good</span></div><div class="btn ghost" style="flex:1;margin:0;padding:2.2mm;font-size:9.5pt"><span class="hot" data-toast="We'd route this to your RM to follow up.">🙁 Not great</span></div></div>
+          </div>
+          <div class="btn hot" data-toast="The SIP set-up flow is outside this assignment's scope.">Start a ₹500 monthly SIP</div>
+          <div class="link"><u>Explore funds</u> · <u>Download statement</u></div>
+        </div>
+      </div></div><div class="scr" id="v-s6" data-id="s6"><div class="phone">
+        <div class="wa">
+          <div class="bar" style="background:#fff"><span>10:53</span><span>▾ ◢ ▮</span></div>
+          <div class="wahead"><span class="av">SB<br>NRI</span><div><div style="font-weight:600;font-size:10pt">SBNRI ✓</div><div style="font-size:7.5pt;color:#6b7285">Business account</div></div></div>
+          <div class="day"><span>Today</span></div>
+          <div class="bub">Hi Tanveer, ✅ <b>payment received and you're verified.</b><br><br>Your ₹100 in <b>Nippon India Multi Cap</b> goes to the fund house next.<br>Units expected: <b>Thu 10 Dec</b>.<br>Nothing to do now.
+            <div class="t">10:53 pm</div>
+            <div class="wabtn">Track my order</div>
+            <div class="wabtn">Talk to my RM</div>
+          </div>
+          <div class="day"><span>Thursday</span></div>
+          <div class="bub">🎉 <b>Your units are allotted</b>, Tanveer. 0.338 units are now in your name (folio 4012••58).<br>Want to grow this with a ₹500 monthly SIP?
+            <div class="t">10:15 am</div>
+            <div class="wabtn">See my portfolio</div>
+          </div>
+        </div>
+      </div></div>
+<div class="sim" id="sim"></div>
+<div class="hint">Tap the highlighted button on the phone, or use the steps list.</div>
+</div>
+<section class="notes" aria-live="polite"><div class="gap" id="ng"></div><h2 id="nt"></h2><ul id="np"></ul><div class="metric" id="nm"></div></section>
+</div>
+<div class="pagefoot">Mid-fidelity prototype in SBNRI's current visual style. Dates, fund figures, units and order IDs are illustrative. Companion to the PRD and mockup PDFs · Md Tanveer · Dec 2026</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const INFO={"s1": {"n": "1", "t": "Reframed \u20b9100 offer", "g": "Gaps 1 &amp; 2 \u00b7 Why am I paying? What am I buying?", "pts": ["Same \"invest &amp; verify\" hook, framed as <b>the user's own first investment</b>, not a verification fee.", "Three proof lines: it's your money, verified in ~30 sec, withdraw anytime.", "Risk and plan type shown on the fund card. \"Change\" opens the fund picker.", "Manual KYC is a calm secondary link instead of a red \"3\u20135 days\" warning."], "m": "\u20b9100 screen viewed \u2192 \"Invest \u20b9100\" tapped: 35% \u2192 50% (assumed baseline)"}, "s2": {"n": "2", "t": "Pick your first fund (optional)", "g": "Gap 2 \u00b7 What am I buying?", "pts": ["Three funds matched to the risk answer the user already gave.", "The recommended fund stays pre-selected, so this step costs nothing if skipped.", "Regular-plan commission is disclosed up front, answering a recurring review complaint."], "m": "Guardrail: 7-day redemptions of the first \u20b9100 must not rise"}, "s3": {"n": "3", "t": "Payee heads-up", "g": "Gap 3 \u00b7 Who am I paying?", "pts": ["Shows the exact UPI notification <b>before</b> it arrives: \"NSE Clearing Limited requested \u20b9100\".", "One line explains who NSE Clearing is, and that a bank may label it \"Bill due\".", "Net-banking fallback for NRIs whose NRE/NRO account has no UPI."], "m": "UPI request \u2192 approved within 5 min: 60% \u2192 75% (assumed baseline)"}, "wait": {"n": "\u00b7", "t": "UPI approval (simulated)", "g": "Prototype step", "pts": ["In the real app the user approves in their UPI app. Choose an outcome to see both paths."], "m": ""}, "s4": {"n": "4", "t": "Order tracker with dates", "g": "Gap 4 \u00b7 Did it work?", "pts": ["One timeline with a <b>date on every step</b>, replacing five different timelines across app and email.", "\"Nothing to do now\" removes the urge to ask support.", "A named human (the RM) instead of four failure FAQs."], "m": "\"Where is my money\" tickets per 100 first orders: 15 \u2192 7 (assumed)"}, "s4b": {"n": "4b", "t": "Request expired", "g": "Gap 4 \u00b7 Did it work?", "pts": ["The app detects the expiry itself, instead of showing \"Awaiting\" and asking the user if they paid.", "Says plainly that no money was taken. Fund and amount are saved for a one-tap retry."], "m": "Share of expired requests retried within 10 min (new metric)"}, "s5": {"n": "5", "t": "Units allotted", "g": "Gap 4 \u00b7 Close the loop", "pts": ["Allotment becomes the delight moment, greeting the user by first name.", "Feedback is asked only now, after the outcome, and the next step (a \u20b9500 SIP) follows."], "m": "Second investment within 30 days: 10% \u2192 15% (assumed)"}, "s6": {"n": "6", "t": "Same status on WhatsApp", "g": "Gap 4 \u00b7 One status everywhere", "pts": ["Every message = status + date + next step, matching the app exactly.", "Sent only 9 am\u20139 pm in the user's time zone, with \"Talk to my RM\" one tap away."], "m": "Users who return to the app from a status message (new metric)"}};
+const NEXT={"s4": [["Simulate: next day, units allotted \u2192", "s5"]], "s5": [["See the WhatsApp updates \u2192", "s6"]], "s6": [["Back to units allotted", "s5"]]};
+const $=s=>document.querySelector(s);
+let cur='s1',tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+function go(id){
+  if(!INFO[id])id='s1';cur=id;
+  document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.dataset.id===id));
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  document.querySelectorAll('.hot').forEach(h=>h.classList.remove('pulse'));
+  const first=document.querySelector('#v-'+id+' .hot[data-go]');if(first)first.classList.add('pulse');
+  const i=INFO[id];$('#ng').textContent=i.g.replace('&amp;','&');$('#nt').textContent=i.t;
+  $('#np').innerHTML=i.pts.map(p=>'<li>'+p+'</li>').join('');$('#nm').textContent=i.m?('Metric · '+i.m):'';
+  $('#sim').innerHTML=(NEXT[id]||[]).map(([l,t])=>'<button data-go="'+t+'">'+l+'</button>').join('');
+  try{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}catch(e){}
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}
+  const t=e.target.closest('[data-toast]');if(t){toast(t.dataset.toast)}
+});
+$('#restart').addEventListener('click',()=>go('s1'));
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+go(location.hash.slice(1)||'s1');
+}
+</script>
+</body></html>
